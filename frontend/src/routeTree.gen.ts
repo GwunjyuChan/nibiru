@@ -14,9 +14,15 @@ import { Route as rootRoute } from './routes/__root'
 import { Route as SignupImport } from './routes/signup'
 import { Route as ResetPasswordImport } from './routes/reset-password'
 import { Route as RecoverPasswordImport } from './routes/recover-password'
+import { Route as ProjectsImport } from './routes/projects'
 import { Route as LoginImport } from './routes/login'
 import { Route as LayoutImport } from './routes/_layout'
+import { Route as IndexImport } from './routes/index'
 import { Route as LayoutIndexImport } from './routes/_layout/index'
+import { Route as ProjectsXAuctionImport } from './routes/projects/x-auction'
+import { Route as ProjectsPegasusImport } from './routes/projects/pegasus'
+import { Route as ProjectsOmcImport } from './routes/projects/omc'
+import { Route as ProjectsDiverRecImport } from './routes/projects/diver-rec'
 import { Route as LayoutSettingsImport } from './routes/_layout/settings'
 import { Route as LayoutItemsImport } from './routes/_layout/items'
 import { Route as LayoutAdminImport } from './routes/_layout/admin'
@@ -38,6 +44,11 @@ const RecoverPasswordRoute = RecoverPasswordImport.update({
   getParentRoute: () => rootRoute,
 } as any)
 
+const ProjectsRoute = ProjectsImport.update({
+  path: '/projects',
+  getParentRoute: () => rootRoute,
+} as any)
+
 const LoginRoute = LoginImport.update({
   path: '/login',
   getParentRoute: () => rootRoute,
@@ -48,9 +59,34 @@ const LayoutRoute = LayoutImport.update({
   getParentRoute: () => rootRoute,
 } as any)
 
+const IndexRoute = IndexImport.update({
+  path: '/',
+  getParentRoute: () => rootRoute,
+} as any)
+
 const LayoutIndexRoute = LayoutIndexImport.update({
   path: '/',
   getParentRoute: () => LayoutRoute,
+} as any)
+
+const ProjectsXAuctionRoute = ProjectsXAuctionImport.update({
+  path: '/x-auction',
+  getParentRoute: () => ProjectsRoute,
+} as any)
+
+const ProjectsPegasusRoute = ProjectsPegasusImport.update({
+  path: '/pegasus',
+  getParentRoute: () => ProjectsRoute,
+} as any)
+
+const ProjectsOmcRoute = ProjectsOmcImport.update({
+  path: '/omc',
+  getParentRoute: () => ProjectsRoute,
+} as any)
+
+const ProjectsDiverRecRoute = ProjectsDiverRecImport.update({
+  path: '/diver-rec',
+  getParentRoute: () => ProjectsRoute,
 } as any)
 
 const LayoutSettingsRoute = LayoutSettingsImport.update({
@@ -72,12 +108,20 @@ const LayoutAdminRoute = LayoutAdminImport.update({
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/': {
+      preLoaderRoute: typeof IndexImport
+      parentRoute: typeof rootRoute
+    }
     '/_layout': {
       preLoaderRoute: typeof LayoutImport
       parentRoute: typeof rootRoute
     }
     '/login': {
       preLoaderRoute: typeof LoginImport
+      parentRoute: typeof rootRoute
+    }
+    '/projects': {
+      preLoaderRoute: typeof ProjectsImport
       parentRoute: typeof rootRoute
     }
     '/recover-password': {
@@ -104,6 +148,22 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LayoutSettingsImport
       parentRoute: typeof LayoutImport
     }
+    '/projects/diver-rec': {
+      preLoaderRoute: typeof ProjectsDiverRecImport
+      parentRoute: typeof ProjectsImport
+    }
+    '/projects/omc': {
+      preLoaderRoute: typeof ProjectsOmcImport
+      parentRoute: typeof ProjectsImport
+    }
+    '/projects/pegasus': {
+      preLoaderRoute: typeof ProjectsPegasusImport
+      parentRoute: typeof ProjectsImport
+    }
+    '/projects/x-auction': {
+      preLoaderRoute: typeof ProjectsXAuctionImport
+      parentRoute: typeof ProjectsImport
+    }
     '/_layout/': {
       preLoaderRoute: typeof LayoutIndexImport
       parentRoute: typeof LayoutImport
@@ -114,6 +174,7 @@ declare module '@tanstack/react-router' {
 // Create and export the route tree
 
 export const routeTree = rootRoute.addChildren([
+  IndexRoute,
   LayoutRoute.addChildren([
     LayoutAdminRoute,
     LayoutItemsRoute,
@@ -121,6 +182,12 @@ export const routeTree = rootRoute.addChildren([
     LayoutIndexRoute,
   ]),
   LoginRoute,
+  ProjectsRoute.addChildren([
+    ProjectsDiverRecRoute,
+    ProjectsOmcRoute,
+    ProjectsPegasusRoute,
+    ProjectsXAuctionRoute,
+  ]),
   RecoverPasswordRoute,
   ResetPasswordRoute,
   SignupRoute,
