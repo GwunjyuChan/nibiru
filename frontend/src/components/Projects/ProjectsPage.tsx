@@ -13,7 +13,6 @@ import {
 } from "@chakra-ui/react"
 import { FiArrowRight, FiGithub, FiExternalLink, FiCode } from "react-icons/fi"
 import { useNavigate } from "@tanstack/react-router"
-import { useLanguage } from "@/contexts/LanguageContext"
 import Navigation from "../Common/Navigation"
 
 const ProjectCard = ({ 
@@ -33,7 +32,6 @@ const ProjectCard = ({
   projectUrl: string
   gradient: string
 }) => {
-  const { t } = useLanguage()
   const navigate = useNavigate()
   
   return (
@@ -82,11 +80,11 @@ const ProjectCard = ({
         
         <VStack gap={3} align="start" w="full">
           <Heading as="h3" fontSize="2xl" color="white">
-            {t(titleKey)}
+            {titleKey}
           </Heading>
           
           <Text color="gray.300" lineHeight="tall" fontSize="md">
-            {t(descriptionKey)}
+            {descriptionKey}
           </Text>
           
           {/* Tech Stack */}
@@ -122,7 +120,7 @@ const ProjectCard = ({
               navigate({ to: projectUrl })
             }}
           >
-            {t("projects.viewDetails")} <FiArrowRight />
+            View Details <FiArrowRight />
           </Button>
           
           {githubUrl && (
@@ -162,42 +160,41 @@ const ProjectCard = ({
 
 const projects = [
   {
-    titleKey: "projects.xauction.title",
-    descriptionKey: "projects.xauction.desc",
-    techStack: ["React", "Node.js", "MongoDB", "Socket.io"],
+    titleKey: "X-Auction",
+    descriptionKey: "A decentralized auction platform built on blockchain technology, enabling secure and transparent bidding for digital assets with smart contract integration.",
+    techStack: ["Vue.js", "Blockchain", "Solidity"],
     projectUrl: "/projects/x-auction",
     githubUrl: "https://github.com/example/x-auction",
     demoUrl: "https://x-auction.demo.com",
     gradient: "linear-gradient(135deg, #667eea, #764ba2)",
   },
   {
-    titleKey: "projects.diverrec.title",
-    descriptionKey: "projects.diverrec.desc",
-    techStack: ["Python", "TensorFlow", "FastAPI", "PostgreSQL"],
+    titleKey: "DiverRec",
+    descriptionKey: "A deep learning recommendation system using PyTorch and advanced collaborative filtering algorithms to provide personalized content recommendations.",
+    techStack: ["Python", "Pytorch", "Git", "Cornac"],
     projectUrl: "/projects/diver-rec",
     githubUrl: "https://github.com/example/diver-rec",
     gradient: "linear-gradient(135deg, #f093fb, #f5576c)",
   },
   {
-    titleKey: "projects.pegasus.title",
-    descriptionKey: "projects.pegasus.desc",
-    techStack: ["Vue.js", "TypeScript", "Docker", "Redis"],
+    titleKey: "Pegasus",
+    descriptionKey: "A Robot management System (RMS) for autonomous transport robots, featuring real-time tracking, task scheduling, and fleet management capabilities.",
+    techStack: ["Vue.js", "Java", "MySQL", "Redis"],
     projectUrl: "/projects/pegasus",
     githubUrl: "https://github.com/example/pegasus",
     demoUrl: "https://pegasus.demo.com",
     gradient: "linear-gradient(135deg, #4facfe, #00f2fe)",
   },
   {
-    titleKey: "projects.omc.title",
-    descriptionKey: "projects.omc.desc",
-    techStack: ["React Native", "GraphQL", "AWS", "DynamoDB"],
+    titleKey: "OMC Platform",
+    descriptionKey: "An enterprise-grade order management system with event-driven architecture, utilizing Apache Kafka for real-time data streaming and processing.",
+    techStack: ["Java", "Kafka", "Redis", "Vue.js"],
     projectUrl: "/projects/omc",
     gradient: "linear-gradient(135deg, #43e97b, #38f9d7)",
   },
 ]
 
 export default function ProjectsPage() {
-  const { t } = useLanguage()
 
   return (
     <Box
@@ -236,7 +233,7 @@ export default function ProjectsPage() {
               bgClip="text"
               letterSpacing="tight"
             >
-              {t("projects.title")}
+              My Projects
             </Heading>
             
             <Text
@@ -245,7 +242,7 @@ export default function ProjectsPage() {
               maxW="800px"
               lineHeight="tall"
             >
-              {t("projects.subtitle")}
+              Explore my portfolio of innovative solutions spanning blockchain technology, machine learning, and full-stack development
             </Text>
           </VStack>
 

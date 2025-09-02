@@ -10,21 +10,22 @@ import {
   VStack,
   useDisclosure,
 } from "@chakra-ui/react"
-import { FiMenu, FiX } from "react-icons/fi"
+import { FiMenu, FiX, FiLogOut, FiSettings } from "react-icons/fi"
 import { useNavigate } from "@tanstack/react-router"
-import { useLanguage } from "@/contexts/LanguageContext"
-import LanguageToggle from "../Home/LanguageToggle"
+import useAuth, { isLoggedIn } from "@/hooks/useAuth"
 
 const Navigation = () => {
-  const { t } = useLanguage()
   const { open: isOpen, onOpen, onClose } = useDisclosure()
   const navigate = useNavigate()
+  const { user, logout } = useAuth()
+  const userLoggedIn = isLoggedIn()
   
   // 根据当前URL设置活跃项
   const getCurrentActiveItem = () => {
     const path = window.location.pathname
     if (path === '/') return 'home'
     if (path.startsWith('/projects')) return 'projects'
+    if (path.startsWith('/services')) return 'services'
     if (path === '/about') return 'about'
     return 'home'
   }
@@ -32,9 +33,10 @@ const Navigation = () => {
   const [activeItem, setActiveItem] = useState(getCurrentActiveItem())
 
   const navigationItems = [
-    { key: "home", labelKey: "nav.home", href: "/" },
-    { key: "projects", labelKey: "nav.projects", href: "/projects" },
-    { key: "about", labelKey: "nav.about", href: "/about" },
+    { key: "home", label: "Home", href: "/" },
+    { key: "services", label: "Services", href: "/services" },
+    { key: "projects", label: "Projects", href: "/projects" },
+    { key: "about", label: "About", href: "/about" },
   ]
 
   return (
@@ -60,59 +62,6 @@ const Navigation = () => {
               bgImage={"url('/assets/images/nibiru_b.png')"}
               bgSize="cover"
             />
-            
-            {/* <Box
-              w="40px"
-              h="40px"
-              position="relative"
-              animation="pulse 2s ease-in-out infinite"
-            > */}
-              {/* 小版本行星logo */}
-              {/* <Box
-                w="40px"
-                h="40px"
-                bg="linear-gradient(135deg, #1a365d, #2d5a8a, #4a90c2)"
-                borderRadius="50%"
-                position="relative"
-                overflow="hidden"
-                boxShadow="0 0 20px rgba(74, 144, 194, 0.4)"
-              > */}
-                {/* 简化的行星表面 */}
-                {/* <Box
-                  position="absolute"
-                  top="25%"
-                  left="15%"
-                  w="8px"
-                  h="8px"
-                  bg="rgba(96, 165, 250, 0.4)"
-                  borderRadius="50%"
-                />
-                <Box
-                  position="absolute"
-                  bottom="30%"
-                  right="20%"
-                  w="6px"
-                  h="6px"
-                  bg="rgba(34, 211, 238, 0.5)"
-                  borderRadius="50%"
-                /> */}
-              {/* </Box> */}
-              
-              {/* 小行星环 */}
-              {/* <Box
-                position="absolute"
-                top="50%"
-                left="50%"
-                transform="translate(-50%, -50%) rotateX(75deg)"
-                w="50px"
-                h="50px"
-                border="1px solid"
-                borderColor="cyan.400"
-                borderRadius="50%"
-                opacity="0.6"
-                animation="rotate 20s linear infinite"
-              /> */}
-            {/* </Box> */}
             <Text
               fontSize="xl"
               fontWeight="900"
@@ -148,7 +97,7 @@ const Navigation = () => {
                 bg={activeItem === item.key ? "whiteAlpha.100" : "transparent"}
                 color={activeItem === item.key ? "cyan.300" : "white"}
               >
-                {t(item.labelKey)}
+                {item.label}
                 {activeItem === item.key && (
                   <Box
                     position="absolute"
@@ -165,9 +114,78 @@ const Navigation = () => {
             ))}
           </HStack>
 
-          {/* Right Side - Language Toggle + Mobile Menu */}
+          {/* Right Side - Auth Buttons + Mobile Menu */}
           <Flex align="center" gap={4}>
-            <LanguageToggle />
+            
+            {/* 用户认证区域 - Desktop */}
+            <HStack gap={3} display={{ base: "none", md: "flex" }}>
+              {userLoggedIn ? (
+                <HStack gap={3}>
+                  <Flex 
+                    align="center" 
+                    gap={2}
+                    bg="whiteAlpha.100"
+                    px={3}
+                    py={2}
+                    borderRadius="lg"
+                    border="1px solid"
+                    borderColor="whiteAlpha.200"
+                  >
+                    <Box
+                      w={7}
+                      h={7}
+                      bg="linear-gradient(135deg, cyan.400, blue.500)"
+                      borderRadius="full"
+                      display="flex"
+                      alignItems="center"
+                      justifyContent="center"
+                      fontSize="xs"
+                      fontWeight="bold"
+                      color="white"
+                    >
+                      {user?.full_name?.charAt(0) || "U"}
+                    </Box>
+                    <Text color="white" fontSize="sm" fontWeight="500">
+                      {user?.full_name || "User"}
+                    </Text>
+                  </Flex>
+                  <Button
+                    variant="ghost"
+                    color="white"
+                    _hover={{
+                      bg: "red.500",
+                      transform: "translateY(-1px)"
+                    }}
+                    transition="all 0.2s"
+                    onClick={logout}
+                    size="sm"
+                    px={3}
+                  >
+                    <FiLogOut size={14} />
+                  </Button>
+                </HStack>
+              ) : (
+                <HStack gap={3}>
+                  <Button
+                    bg="linear-gradient(135deg, cyan.400, blue.500)"
+                    color="white"
+                    _hover={{
+                      bg: "linear-gradient(135deg, cyan.500, blue.600)",
+                      transform: "translateY(-2px)",
+                      boxShadow: "0 6px 20px rgba(0, 255, 255, 0.3)",
+                    }}
+                    transition="all 0.3s"
+                    onClick={() => navigate({ to: "/login" })}
+                    size="sm"
+                    fontWeight="600"
+                    px={5}
+                    borderRadius="lg"
+                  >
+                    Log In
+                  </Button>
+                </HStack>
+              )}
+            </HStack>
             
             {/* Mobile Menu Button */}
             <IconButton
@@ -215,9 +233,89 @@ const Navigation = () => {
                   px={4}
                   py={3}
                 >
-                  {t(item.labelKey)}
+                  {item.label}
                 </Button>
               ))}
+              
+              {/* Mobile 用户认证区域 */}
+              <Box borderTop="1px solid" borderColor="whiteAlpha.200" mt={4} pt={4}>
+                {userLoggedIn ? (
+                  <VStack gap={2} align="stretch">
+                    <Flex align="center" gap={3} px={4} py={2}>
+                      <Box
+                        w={8}
+                        h={8}
+                        bg="linear-gradient(135deg, cyan.400, blue.500)"
+                        borderRadius="full"
+                        display="flex"
+                        alignItems="center"
+                        justifyContent="center"
+                        fontSize="sm"
+                        fontWeight="bold"
+                        color="white"
+                      >
+                        {user?.full_name?.charAt(0) || "U"}
+                      </Box>
+                      <Text color="white" fontSize="sm" fontWeight="500">
+                        {user?.full_name || "User"}
+                      </Text>
+                    </Flex>
+                    <Button
+                      variant="ghost"
+                      color="white"
+                      justifyContent="flex-start"
+                      _hover={{ bg: "whiteAlpha.100" }}
+                      onClick={() => {
+                        onClose()
+                        navigate({ to: "/settings" })
+                      }}
+                      w="full"
+                      px={4}
+                    >
+                      <FiSettings style={{ marginRight: 8 }} />
+                      Settings
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      color="white"
+                      justifyContent="flex-start"
+                      _hover={{ bg: "whiteAlpha.100" }}
+                      onClick={() => {
+                        onClose()
+                        logout()
+                      }}
+                      w="full"
+                      px={4}
+                    >
+                      <FiLogOut style={{ marginRight: 8 }} />
+                      Logout
+                    </Button>
+                  </VStack>
+                ) : (
+                  <VStack gap={3} align="stretch">
+                    <Button
+                      bg="linear-gradient(135deg, cyan.400, blue.500)"
+                      color="white"
+                      _hover={{
+                        bg: "linear-gradient(135deg, cyan.500, blue.600)",
+                        transform: "translateY(-2px)",
+                        boxShadow: "0 6px 20px rgba(0, 255, 255, 0.3)"
+                      }}
+                      onClick={() => {
+                        onClose()
+                        navigate({ to: "/login" })
+                      }}
+                      w="full"
+                      px={4}
+                      py={3}
+                      fontWeight="600"
+                      borderRadius="lg"
+                    >
+                      Log In
+                    </Button>
+                  </VStack>
+                )}
+              </Box>
             </VStack>
           </Box>
         )}

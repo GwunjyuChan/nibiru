@@ -13,19 +13,15 @@ import {
   HStack,
 } from "@chakra-ui/react"
 import {
-  FiZap,
   FiCpu,
   FiDatabase,
-  FiShield,
   FiTrendingUp,
-  FiGlobe,
   FiArrowRight,
   FiPlay,
 } from "react-icons/fi"
 
 import Carousel from "./Carousel"
 import Navigation from "../Common/Navigation"
-import { useLanguage } from "@/contexts/LanguageContext"
 
 // 粒子背景组件
 const ParticleBackground = () => {
@@ -63,13 +59,12 @@ const ParticleBackground = () => {
 }
 
 // 科技感卡片组件
-const TechCard = ({ icon, titleKey, descriptionKey, delay = 0 }: {
+const TechCard = ({ icon, title, description, delay = 0 }: {
   icon: any
-  titleKey: string
-  descriptionKey: string
+  title: string
+  description: string
   delay?: number
 }) => {
-  const { t } = useLanguage()
   
   return (
     <Box
@@ -116,11 +111,11 @@ const TechCard = ({ icon, titleKey, descriptionKey, delay = 0 }: {
       </Box>
       
       <Heading as="h3" fontSize="xl" color="white">
-        {t(titleKey)}
+        {title}
       </Heading>
       
       <Text color="gray.300" lineHeight="tall">
-        {t(descriptionKey)}
+        {description}
       </Text>
     </VStack>
   </Box>
@@ -128,12 +123,11 @@ const TechCard = ({ icon, titleKey, descriptionKey, delay = 0 }: {
 }
 
 // 统计数字组件
-const StatsCounter = ({ number, labelKey, suffix = "" }: {
+const StatsCounter = ({ number, label, suffix = "" }: {
   number: number
-  labelKey: string
+  label: string
   suffix?: string
 }) => {
-  const { t } = useLanguage()
   const [count, setCount] = useState(0)
 
   useEffect(() => {
@@ -161,7 +155,7 @@ const StatsCounter = ({ number, labelKey, suffix = "" }: {
         {count.toLocaleString()}{suffix}
       </Text>
       <Text color="gray.400" textAlign="center" fontSize="sm">
-        {t(labelKey)}
+        {label}
       </Text>
     </VStack>
   )
@@ -170,38 +164,42 @@ const StatsCounter = ({ number, labelKey, suffix = "" }: {
 const features = [
   {
     icon: FiCpu,
-    titleKey: "features.ai.title",
-    descriptionKey: "features.ai.desc",
+    title: "AI-Powered Intelligence",
+    description: "Advanced machine learning algorithms that adapt and learn from your data patterns to provide intelligent insights and automated decision-making capabilities.",
   },
   {
     icon: FiDatabase,
-    titleKey: "features.database.title",
-    descriptionKey: "features.database.desc",
-  },
-  {
-    icon: FiShield,
-    titleKey: "features.security.title",
-    descriptionKey: "features.security.desc",
+    title: "Scalable Database",
+    description: "High-performance, distributed database architecture designed to handle massive datasets with lightning-fast query processing and real-time analytics.",
   },
   {
     icon: FiTrendingUp,
-    titleKey: "features.analytics.title",
-    descriptionKey: "features.analytics.desc",
+    title: "Advanced Analytics",
+    description: "Comprehensive data visualization and predictive analytics tools that transform raw data into actionable business intelligence.",
   },
-  {
-    icon: FiGlobe,
-    titleKey: "features.global.title",
-    descriptionKey: "features.global.desc",
-  },
-  {
-    icon: FiZap,
-    titleKey: "features.performance.title",
-    descriptionKey: "features.performance.desc",
-  },
+  // {
+  //   icon: FiShield,
+  //   title: "Enterprise Security",
+  //   description: "Bank-grade security with end-to-end encryption, multi-factor authentication, and compliance with international security standards.",
+  // },
+  // {
+  //   icon: FiTrendingUp,
+  //   title: "Advanced Analytics",
+  //   description: "Comprehensive data visualization and predictive analytics tools that transform raw data into actionable business intelligence.",
+  // },
+  // {
+  //   icon: FiGlobe,
+  //   title: "Global Infrastructure",
+  //   description: "Worldwide network of data centers ensuring low-latency access and 99.99% uptime with automatic failover and disaster recovery.",
+  // },
+  // {
+  //   icon: FiZap,
+  //   title: "Lightning Performance",
+  //   description: "Optimized for speed with microsecond response times, intelligent caching, and parallel processing for maximum efficiency.",
+  // },
 ]
 
 export default function HomePage() {
-  const { t } = useLanguage()
 
   return (
     <Box
@@ -231,21 +229,21 @@ export default function HomePage() {
       <Navigation />
 
       {/* 主要内容 */}
-      <Container maxW="8xl" position="relative" zIndex="1">
+      <Container maxW="8xl" position="relative" zIndex="1" px={{ base: 4, md: 8 }}>
         {/* Hero区域 */}
-        <Flex direction="column" align="center" pt={32} pb={10}>
+        <Flex direction="column" align="center" pt={{ base: 20, md: 32 }} pb={10}>
           {/* Logo和标题 */}
           <VStack gap={8} textAlign="center" mb={12}>
             <Box
-              w="120px"
-              h="120px"
+              w={{ base: "80px", md: "120px" }}
+              h={{ base: "80px", md: "120px" }}
               position="relative"
               animation="float 3s ease-in-out infinite"
             >
               {/* 主行星体 */}
               <Box
-                w="120px"
-                h="120px"
+                w={{ base: "80px", md: "120px" }}
+                h={{ base: "80px", md: "120px" }}
                 bg="linear-gradient(135deg, #1a365d, #2d5a8a, #4a90c2)"
                 borderRadius="50%"
                 position="relative"
@@ -290,9 +288,9 @@ export default function HomePage() {
                 top="50%"
                 left="50%"
                 transform="translate(-50%, -50%) rotateX(75deg)"
-                w="160px"
-                h="160px"
-                border="2px solid"
+                w={{ base: "100px", md: "160px" }}
+                h={{ base: "100px", md: "160px" }}
+                border={{ base: "1px solid", md: "2px solid" }}
                 borderColor="cyan.400"
                 borderRadius="50%"
                 opacity="0.6"
@@ -305,8 +303,8 @@ export default function HomePage() {
                 top="50%"
                 left="50%"
                 transform="translate(-50%, -50%)"
-                w="140px"
-                h="140px"
+                w={{ base: "90px", md: "140px" }}
+                h={{ base: "90px", md: "140px" }}
                 border="1px solid"
                 borderColor="blue.300"
                 borderRadius="50%"
@@ -325,7 +323,7 @@ export default function HomePage() {
               letterSpacing="tight"
               mb={6}
             >
-              {t("hero.title")}
+              NIBIRU
             </Heading>
 
             <Text
@@ -335,13 +333,19 @@ export default function HomePage() {
               lineHeight="tall"
               textAlign="center"
             >
-              {t("hero.subtitle")}
+              {/* Unleashing the Power of Tomorrow's Technology Today */}
+              Welcome to Mythology Lab
             </Text>
 
             {/* 动作按钮 */}
-            <HStack gap={6} mt={8}>
+            <HStack 
+              gap={{ base: 3, md: 6 }} 
+              mt={8} 
+              direction={{ base: "column", sm: "row" }} 
+              align="center"
+            >
               <Button
-                size="lg"
+                size={{ base: "md", md: "lg" }}
                 bg="linear-gradient(135deg, cyan.400, blue.500)"
                 color="white"
                 _hover={{
@@ -350,17 +354,18 @@ export default function HomePage() {
                   boxShadow: "0 10px 30px rgba(0, 255, 255, 0.3)",
                 }}
                 transition="all 0.3s"
-                px={8}
-                py={6}
+                px={{ base: 6, md: 8 }}
+                py={{ base: 4, md: 6 }}
                 borderRadius="full"
-                fontSize="lg"
+                fontSize={{ base: "md", md: "lg" }}
                 fontWeight="600"
+                w={{ base: "full", sm: "auto" }}
               >
-                {t("hero.explore")} <FiArrowRight />
+                Explore New Space <FiArrowRight />
               </Button>
 
               <Button
-                size="lg"
+                size={{ base: "md", md: "lg" }}
                 variant="ghost"
                 color="white"
                 borderColor="cyan.400"
@@ -371,13 +376,14 @@ export default function HomePage() {
                   transform: "translateY(-2px)",
                 }}
                 transition="all 0.3s"
-                px={8}
-                py={6}
+                px={{ base: 6, md: 8 }}
+                py={{ base: 4, md: 6 }}
                 borderRadius="full"
-                fontSize="lg"
+                fontSize={{ base: "md", md: "lg" }}
                 fontWeight="600"
+                w={{ base: "full", sm: "auto" }}
               >
-                <FiPlay /> {t("hero.demo")}
+                <FiPlay /> Watch Demo
               </Button>
             </HStack>
           </VStack>
@@ -396,16 +402,16 @@ export default function HomePage() {
             mb={20}
           >
             <GridItem>
-              <StatsCounter number={500} labelKey="stats.clients" suffix="+" />
+              <StatsCounter number={500} label="Active Clients" suffix="+" />
             </GridItem>
             <GridItem>
-              <StatsCounter number={99} labelKey="stats.availability" suffix="%" />
+              <StatsCounter number={99} label="Uptime Guarantee" suffix="%" />
             </GridItem>
             <GridItem>
-              <StatsCounter number={1000000} labelKey="stats.dataProcessing" suffix="+" />
+              <StatsCounter number={1000000} label="Data Points Processed" suffix="+" />
             </GridItem>
             <GridItem>
-              <StatsCounter number={24} labelKey="stats.service" suffix="H" />
+              <StatsCounter number={24} label="Support Available" suffix="/7" />
             </GridItem>
           </Grid>
         </Flex>
@@ -421,7 +427,7 @@ export default function HomePage() {
                 bgGradient="linear(to-r, cyan.400, purple.400)"
                 bgClip="text"
               >
-                {t("features.title")}
+                Powerful Features
               </Heading>
               <Text
                 fontSize="xl"
@@ -429,7 +435,7 @@ export default function HomePage() {
                 maxW="600px"
                 lineHeight="tall"
               >
-                {t("features.subtitle")}
+                Cutting-edge technology stack designed for the future of digital innovation
               </Text>
             </VStack>
 
@@ -446,8 +452,8 @@ export default function HomePage() {
                 <GridItem key={index}>
                   <TechCard
                     icon={feature.icon}
-                    titleKey={feature.titleKey}
-                    descriptionKey={feature.descriptionKey}
+                    title={feature.title}
+                    description={feature.description}
                     delay={index * 0.2}
                   />
                 </GridItem>
@@ -457,14 +463,14 @@ export default function HomePage() {
         </Box>
 
         {/* 底部CTA */}
-        <Box py={20}>
+        <Box py={{ base: 10, md: 20 }}>
           <Box
             bg="linear-gradient(135deg, rgba(0, 255, 255, 0.1), rgba(128, 0, 255, 0.1))"
             backdropFilter="blur(20px)"
             border="1px solid"
             borderColor="whiteAlpha.200"
             borderRadius="3xl"
-            p={16}
+            p={{ base: 8, md: 16 }}
             textAlign="center"
             position="relative"
             overflow="hidden"
@@ -488,15 +494,15 @@ export default function HomePage() {
                 fontWeight="900"
                 color="white"
               >
-                {t("cta.title")}
+                Ready to Join?
               </Heading>
               
-              <Text fontSize="xl" color="gray.300" maxW="600px">
-                {t("cta.subtitle")}
+              <Text fontSize={{ base: "lg", md: "xl" }} color="gray.300" maxW="600px">
+                Come here to explore the future of technology with us.
               </Text>
               
               <Button
-                size="xl"
+                size={{ base: "lg", md: "xl" }}
                 bg="linear-gradient(135deg, cyan.400, purple.500)"
                 color="white"
                 _hover={{
@@ -504,13 +510,13 @@ export default function HomePage() {
                   boxShadow: "0 20px 50px rgba(0, 255, 255, 0.4)",
                 }}
                 transition="all 0.3s"
-                px={12}
-                py={8}
-                fontSize="xl"
+                px={{ base: 8, md: 12 }}
+                py={{ base: 6, md: 8 }}
+                fontSize={{ base: "lg", md: "xl" }}
                 fontWeight="700"
                 borderRadius="full"
               >
-                {t("cta.button")} <FiArrowRight />
+                Get Started Now <FiArrowRight />
               </Button>
             </VStack>
           </Box>

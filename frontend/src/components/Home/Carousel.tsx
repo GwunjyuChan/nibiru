@@ -7,12 +7,11 @@ import {
   IconButton,
 } from "@chakra-ui/react"
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi"
-import { useLanguage } from "@/contexts/LanguageContext"
 
 interface CarouselItem {
   id: number
-  titleKey: string
-  descriptionKey: string
+  title: string
+  description: string
   image: string
   bgGradient: string
 }
@@ -20,36 +19,35 @@ interface CarouselItem {
 const carouselData: CarouselItem[] = [
   {
     id: 1,
-    titleKey: "carousel.ai.title",
-    descriptionKey: "carousel.ai.desc",
+    title: "X-Auction",
+    description: "A decentralized auction platform built on blockchain technology, enabling secure and transparent bidding for digital assets with smart contract integration.",
     image: "https://images.unsplash.com/photo-1518709268805-4e9042af2176?w=800&h=600&fit=crop",
     bgGradient: "linear(135deg, #667eea 0%, #764ba2 100%)",
   },
   {
     id: 2,
-    titleKey: "carousel.cloud.title",
-    descriptionKey: "carousel.cloud.desc",
+    title: "DiverRec",
+    description: "A deep learning recommendation system using PyTorch and advanced collaborative filtering algorithms to provide personalized content recommendations.",
     image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&h=600&fit=crop",
     bgGradient: "linear(135deg, #f093fb 0%, #f5576c 100%)",
   },
   {
     id: 3,
-    titleKey: "carousel.data.title",
-    descriptionKey: "carousel.data.desc",
+    title: "Pegasus",
+    description: "A Robot management System (RMS) for autonomous transport robots, featuring real-time tracking, task scheduling, and fleet management capabilities.",
     image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=600&fit=crop",
     bgGradient: "linear(135deg, #4facfe 0%, #00f2fe 100%)",
   },
   {
     id: 4,
-    titleKey: "carousel.security.title",
-    descriptionKey: "carousel.security.desc",
+    title: "OMC Platform",
+    description: "An enterprise-grade order management system with event-driven architecture, utilizing Apache Kafka for real-time data streaming and processing.",
     image: "https://images.unsplash.com/photo-1563986768494-4dee2763ff3f?w=800&h=600&fit=crop",
     bgGradient: "linear(135deg, #43e97b 0%, #38f9d7 100%)",
   },
 ]
 
 export default function Carousel() {
-  const { t } = useLanguage()
   const [currentIndex, setCurrentIndex] = useState(0)
   const [isAutoPlay, setIsAutoPlay] = useState(true)
 
@@ -131,7 +129,7 @@ export default function Carousel() {
           textShadow="2px 2px 4px rgba(0,0,0,0.3)"
           transition="all 0.8s ease-in-out"
         >
-          {t(currentItem.titleKey)}
+          {currentItem.title}
         </Text>
         
         <Text
@@ -141,7 +139,7 @@ export default function Carousel() {
           textShadow="1px 1px 2px rgba(0,0,0,0.3)"
           transition="all 0.8s ease-in-out"
         >
-          {t(currentItem.descriptionKey)}
+          {currentItem.description}
         </Text>
       </Flex>
 

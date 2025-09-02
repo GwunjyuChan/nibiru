@@ -16,9 +16,16 @@ import { Route as ResetPasswordImport } from './routes/reset-password'
 import { Route as RecoverPasswordImport } from './routes/recover-password'
 import { Route as ProjectsImport } from './routes/projects'
 import { Route as LoginImport } from './routes/login'
+import { Route as AboutImport } from './routes/about'
 import { Route as LayoutImport } from './routes/_layout'
 import { Route as IndexImport } from './routes/index'
+import { Route as ServicesIndexImport } from './routes/services/index'
 import { Route as LayoutIndexImport } from './routes/_layout/index'
+import { Route as ServicesToolsImport } from './routes/services/tools'
+import { Route as ServicesInsuranceImport } from './routes/services/insurance'
+import { Route as ServicesImageImport } from './routes/services/image'
+import { Route as ServicesDataImport } from './routes/services/data'
+import { Route as ServicesCodeImport } from './routes/services/code'
 import { Route as ProjectsXAuctionImport } from './routes/projects/x-auction'
 import { Route as ProjectsPegasusImport } from './routes/projects/pegasus'
 import { Route as ProjectsOmcImport } from './routes/projects/omc'
@@ -54,6 +61,11 @@ const LoginRoute = LoginImport.update({
   getParentRoute: () => rootRoute,
 } as any)
 
+const AboutRoute = AboutImport.update({
+  path: '/about',
+  getParentRoute: () => rootRoute,
+} as any)
+
 const LayoutRoute = LayoutImport.update({
   id: '/_layout',
   getParentRoute: () => rootRoute,
@@ -64,9 +76,39 @@ const IndexRoute = IndexImport.update({
   getParentRoute: () => rootRoute,
 } as any)
 
+const ServicesIndexRoute = ServicesIndexImport.update({
+  path: '/services/',
+  getParentRoute: () => rootRoute,
+} as any)
+
 const LayoutIndexRoute = LayoutIndexImport.update({
   path: '/',
   getParentRoute: () => LayoutRoute,
+} as any)
+
+const ServicesToolsRoute = ServicesToolsImport.update({
+  path: '/services/tools',
+  getParentRoute: () => rootRoute,
+} as any)
+
+const ServicesInsuranceRoute = ServicesInsuranceImport.update({
+  path: '/services/insurance',
+  getParentRoute: () => rootRoute,
+} as any)
+
+const ServicesImageRoute = ServicesImageImport.update({
+  path: '/services/image',
+  getParentRoute: () => rootRoute,
+} as any)
+
+const ServicesDataRoute = ServicesDataImport.update({
+  path: '/services/data',
+  getParentRoute: () => rootRoute,
+} as any)
+
+const ServicesCodeRoute = ServicesCodeImport.update({
+  path: '/services/code',
+  getParentRoute: () => rootRoute,
 } as any)
 
 const ProjectsXAuctionRoute = ProjectsXAuctionImport.update({
@@ -114,6 +156,10 @@ declare module '@tanstack/react-router' {
     }
     '/_layout': {
       preLoaderRoute: typeof LayoutImport
+      parentRoute: typeof rootRoute
+    }
+    '/about': {
+      preLoaderRoute: typeof AboutImport
       parentRoute: typeof rootRoute
     }
     '/login': {
@@ -164,9 +210,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsXAuctionImport
       parentRoute: typeof ProjectsImport
     }
+    '/services/code': {
+      preLoaderRoute: typeof ServicesCodeImport
+      parentRoute: typeof rootRoute
+    }
+    '/services/data': {
+      preLoaderRoute: typeof ServicesDataImport
+      parentRoute: typeof rootRoute
+    }
+    '/services/image': {
+      preLoaderRoute: typeof ServicesImageImport
+      parentRoute: typeof rootRoute
+    }
+    '/services/insurance': {
+      preLoaderRoute: typeof ServicesInsuranceImport
+      parentRoute: typeof rootRoute
+    }
+    '/services/tools': {
+      preLoaderRoute: typeof ServicesToolsImport
+      parentRoute: typeof rootRoute
+    }
     '/_layout/': {
       preLoaderRoute: typeof LayoutIndexImport
       parentRoute: typeof LayoutImport
+    }
+    '/services/': {
+      preLoaderRoute: typeof ServicesIndexImport
+      parentRoute: typeof rootRoute
     }
   }
 }
@@ -181,6 +251,7 @@ export const routeTree = rootRoute.addChildren([
     LayoutSettingsRoute,
     LayoutIndexRoute,
   ]),
+  AboutRoute,
   LoginRoute,
   ProjectsRoute.addChildren([
     ProjectsDiverRecRoute,
@@ -191,6 +262,12 @@ export const routeTree = rootRoute.addChildren([
   RecoverPasswordRoute,
   ResetPasswordRoute,
   SignupRoute,
+  ServicesCodeRoute,
+  ServicesDataRoute,
+  ServicesImageRoute,
+  ServicesInsuranceRoute,
+  ServicesToolsRoute,
+  ServicesIndexRoute,
 ])
 
 /* prettier-ignore-end */

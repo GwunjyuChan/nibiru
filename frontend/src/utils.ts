@@ -3,7 +3,7 @@ import useCustomToast from "./hooks/useCustomToast"
 
 export const emailPattern = {
   value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
-  message: "Invalid email address",
+  message: "Please enter a valid email address",
 }
 
 export const namePattern = {
@@ -33,7 +33,7 @@ export const confirmPasswordRules = (
   const rules: any = {
     validate: (value: string) => {
       const password = getValues().password || getValues().new_password
-      return value === password ? true : "The passwords do not match"
+      return value === password ? true : "Passwords do not match"
     },
   }
 
@@ -47,9 +47,22 @@ export const confirmPasswordRules = (
 export const handleError = (err: ApiError) => {
   const { showErrorToast } = useCustomToast()
   const errDetail = (err.body as any)?.detail
-  let errorMessage = errDetail || "Something went wrong."
-  if (Array.isArray(errDetail) && errDetail.length > 0) {
-    errorMessage = errDetail[0].msg
+  let errorMessage = errDetail || "Operation failed, please try again"
+  
+  // Handle common error messages
+  if (typeof errorMessage === 'string') {
+    if (errorMessage.includes('already exists')) {
+      errorMessage = "This email is already registered"
+    } else if (errorMessage.includes('Incorrect email or password')) {
+      errorMessage = "Incorrect email or password"
+    } else if (errorMessage.includes('Inactive user')) {
+      errorMessage = "Account is disabled"
+    }
   }
+  
+  if (Array.isArray(errDetail) && errDetail.length > 0) {
+    errorMessage = errDetail[0].msg || errDetail[0]
+  }
+  
   showErrorToast(errorMessage)
 }
